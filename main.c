@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "vine.h"
+#include <stdlib.h>
 
 int main(int argc, char* argv[]) {
     if(argc != 3) {
@@ -20,40 +21,16 @@ int main(int argc, char* argv[]) {
     printf("%d baboons %d caps\n",baboonNum,capacity);
 
     struct vine v;
-    initSem(&v.s,5);
+    initVine(&v,baboonNum,5);
 
-    printf("getting semaphore, count %d\n",v.s.count);
-    acquire(&v.s);
-        printf("got semaphore, count %d\n",v.s.count);
-        acquire(&v.s);
-        printf("got semaphore, count %d\n",v.s.count);
-        acquire(&v.s);
-        printf("got semaphore, count %d\n",v.s.count);
-        acquire(&v.s);
-        printf("got semaphore, count %d\n",v.s.count);
-        acquire(&v.s);
-        printf("got semaphore, count %d\n",v.s.count);
+    struct baboon* leftBabs = malloc(sizeof(struct baboon) * baboonNum);
+    struct baboon* rightBabs = malloc(sizeof(struct baboon) * baboonNum);
+    int leftNum = baboonNum;
+    int rightNum = baboonNum;
 
+    for(int i = 0; i < baboonNum; i++) {
 
-        // acquire(&v.s);
-        // printf("got semaphore, count %d\n",v.s.count);
-
-
-    release(&v.s);
-        printf("released semaphore, count %d\n",v.s.count);
-        release(&v.s);
-        printf("released semaphore, count %d\n",v.s.count);
-        release(&v.s);
-        printf("released semaphore, count %d\n",v.s.count);
-        release(&v.s);
-        printf("released semaphore, count %d\n",v.s.count);
-        release(&v.s);
-        printf("released semaphore, count %d\n",v.s.count);
-/*
-
-        release(&v.s);
-        printf("released semaphore, count %d\n",v.s.count);*/
-
+    }
 
     return 0;
 }
