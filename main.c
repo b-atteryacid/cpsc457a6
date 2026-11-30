@@ -22,8 +22,37 @@ int main(int argc, char* argv[]) {
     struct vine v;
     initSem(&v.s,5);
 
+    printf("getting semaphore, count %d\n",v.s.count);
     acquire(&v.s);
+        printf("got semaphore, count %d\n",v.s.count);
+        acquire(&v.s);
+        printf("got semaphore, count %d\n",v.s.count);
+        acquire(&v.s);
+        printf("got semaphore, count %d\n",v.s.count);
+        acquire(&v.s);
+        printf("got semaphore, count %d\n",v.s.count);
+        acquire(&v.s);
+        printf("got semaphore, count %d\n",v.s.count);
+
+
+        // acquire(&v.s);
+        // printf("got semaphore, count %d\n",v.s.count);
+
+
     release(&v.s);
+        printf("released semaphore, count %d\n",v.s.count);
+        release(&v.s);
+        printf("released semaphore, count %d\n",v.s.count);
+        release(&v.s);
+        printf("released semaphore, count %d\n",v.s.count);
+        release(&v.s);
+        printf("released semaphore, count %d\n",v.s.count);
+        release(&v.s);
+        printf("released semaphore, count %d\n",v.s.count);
+/*
+
+        release(&v.s);
+        printf("released semaphore, count %d\n",v.s.count);*/
 
 
     return 0;
