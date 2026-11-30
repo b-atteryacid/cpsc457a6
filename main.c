@@ -19,6 +19,12 @@ int main(int argc, char* argv[]) {
 
     printf("%d baboons %d caps\n",baboonNum,capacity);
 
+    struct vine v;
+    initSem(&v.s,5);
+
+    acquire(&v.s);
+    release(&v.s);
+
 
     return 0;
 }
