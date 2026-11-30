@@ -1,4 +1,5 @@
 #include "baboon.h"
+#include "semaphore.h"
 
 struct vine {
 
@@ -13,6 +14,7 @@ struct vine {
 
     int maxWantDirs;
 
+    struct Semaphore s;
 };
 
 
