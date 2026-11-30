@@ -7,6 +7,6 @@ struct Semaphore {
 };
 
 
-void acquire(struct Semaphore* s, pthread_t t);
-void release(struct Semaphore* s, pthread_t t);
+void acquire(struct Semaphore* s);
+void release(struct Semaphore* s);
 void initSem(struct Semaphore* s, int count);
