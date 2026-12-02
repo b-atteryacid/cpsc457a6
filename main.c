@@ -42,12 +42,12 @@ int main(int argc, char* argv[]) {
     // baboons make direction announcements
     // organized in groups like this to prevent starvation from one side hogging the vine
     while(leftNum < baboonNum || rightNum < baboonNum) {
-        for(int i = 0; i < capacity*2 && leftNum < baboonNum; i++) {
+        for(int i = 0; i < baboonNum/2 && leftNum < baboonNum; i++) {
             announce(&v,&leftBabs[i]);
             leftNum++;
         }
 
-        for(int i = 0; i < capacity*2 && rightNum < baboonNum; i++) {
+        for(int i = 0; i < baboonNum/2 && rightNum < baboonNum; i++) {
             announce(&v,&rightBabs[i]);
             rightNum++;
         }
