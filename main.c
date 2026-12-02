@@ -32,20 +32,31 @@ int main(int argc, char* argv[]) {
         initBaboon(&leftBabs[i],&v,LEFT);
         initBaboon(&rightBabs[i],&v,RIGHT);
     }
+    for(int i = 0; i < baboonNum; i++) {
+        announce(&v,&leftBabs[i]);
+        announce(&v,&rightBabs[i]);
+    }
     while(v.wantDirsLen < baboonNum*2){};
+    int babsSent = 0;
     printf("\n\n\nSTARTING =======================\n\n\n");
     while(leftNum>0 || rightNum>0) {
         while(!v.changing) {
             if(v.dir == LEFT) {
-                if(v.wantDirs[0] == LEFT) {
-                    leftBabs[leftNum--].mount = true;
+                if(v.wantDirs[babsSent] == LEFT) {
+                    printf("mounting left\n");
+                    mount(&v,&leftBabs[leftNum-1]);
+                    leftNum--;
+                    babsSent++;
                 } else {
                     v.changing = true;
                 }
             }
             if(v.dir == RIGHT) {
-                if(v.wantDirs[0] == RIGHT) {
-                    rightBabs[rightNum--].mount = true;
+                if(v.wantDirs[babsSent] == RIGHT) {
+                    printf("mounting right\n");
+                    mount(&v,&rightBabs[rightNum-1]);
+                    rightNum--;
+                    babsSent++;
                 } else {
                     v.changing = true;
                 }

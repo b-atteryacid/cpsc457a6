@@ -10,6 +10,7 @@ void initBaboon(struct baboon* bab, struct vine* v, bool dir) {
     bab->mount = false;
     bab->v = v;
     printf("intiing baboon!!!\n");
-    pthread_create(&bab->threadid,NULL,babthread,bab);
+    //bab->threadid = PTHREAD_NULL;
+    // pthread_create(&bab->threadid,NULL,babthread,bab);
 
 }

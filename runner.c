@@ -6,13 +6,11 @@
 void* babthread(void* arg) {
     struct baboon* bab = (struct baboon*)arg;
 
-    printf("running baboon thread!\n");
-    announce(bab->v,bab);
-    while(!bab->mount){} //TODO change busy wait
-    printf("mounting baboon!\n");
-    mount(bab->v,bab);
+    printf("mounted baboon!\n");
     sleep(1);
     dismount(bab->v,bab);
+
+    return NULL;
 }
 
 bool announce(struct vine* v, struct baboon* b) {
@@ -34,11 +32,13 @@ bool mount(struct vine* v, struct baboon* b) {
     acquire(&v->s);
     v->baboons++;
     printf("bab %d which is going %s mounted! there are now %d on the vine\n",b->id, b->dir == LEFT ? "left" : "right",v->baboons);
+    pthread_create(&b->threadid,NULL,babthread,b);
+    return true;
 
 }
 bool dismount(struct vine* v, struct baboon* b) {
     release(&v->s);
     v->baboons--;
     printf("bab %d which is going %s dismounted! there are now %d on the vine\n",b->id, b->dir == LEFT ? "left" : "right",v->baboons);
-
+    return true;
 }

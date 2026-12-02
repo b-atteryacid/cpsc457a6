@@ -14,4 +14,5 @@ bool initVine(struct vine* v, int baboonsPerSide, int cap) {
     v->secure = true;
     initSem(&v->s,cap);
     initSem(&v->wantDirsQS,1);
+    return true;
 }
