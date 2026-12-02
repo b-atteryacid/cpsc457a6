@@ -32,14 +32,30 @@ int main(int argc, char* argv[]) {
         initBaboon(&leftBabs[i],&v,LEFT);
         initBaboon(&rightBabs[i],&v,RIGHT);
     }
-
+    printf("\n\n\nSTARTING =======================\n\n\n");
     while(leftNum>0 || rightNum>0) {
         while(!v.changing) {
             if(v.dir == LEFT) {
-
+                if(v.wantDirs[0] == LEFT) {
+                    leftBabs[leftNum--].mount = true;
+                } else {
+                    v.changing = true;
+                }
+            }
+            if(v.dir == RIGHT) {
+                if(v.wantDirs[0] == RIGHT) {
+                    rightBabs[rightNum--].mount = true;
+                } else {
+                    v.changing = true;
+                }
             }
         }
 
+        printf("waiting to change direction...\n");
+        while(v.baboons > 0) {}
+                printf("changing!!!!\n");
+        v.dir = !v.dir;
+        v.changing = false;
     }
 
     return 0;

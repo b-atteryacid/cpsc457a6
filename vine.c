@@ -4,7 +4,7 @@
 #include "baboon.h"
 
 bool initVine(struct vine* v, int baboonsPerSide, int cap) {
-    v->wantDirs = malloc(sizeof(struct baboon) * baboonsPerSide * 2);
+    v->wantDirs = malloc(sizeof(bool) * baboonsPerSide * 2);
     v->wantDirsLen = 0;
     v->maxWantDirs = baboonsPerSide * 2;
     v->capacity = cap;
