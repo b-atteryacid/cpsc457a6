@@ -3,35 +3,43 @@
 #include <stdlib.h>
 
 int main(int argc, char* argv[]) {
+
     if(argc != 3) {
         printf("%d arguments provided, 2 required\n", argc-1);
         return -1;
     }
+
+    // per side!
     int baboonNum;
+    // max vine capacity
     int capacity;
 
     sscanf(argv[1],"%d",&baboonNum);
     sscanf(argv[2],"%d",&capacity);
 
     if(baboonNum <= 0 || capacity <= 0) {
-        printf("The number of baboons and the vine capacity must be at least 1\n");
+        printf("The number of baboons per side and the vine capacity must be at least 1\n");
         return -1;
     }
 
-    printf("%d baboons %d caps\n",baboonNum,capacity);
+    printf("Running with %d baboons and %d vine capacity\n",baboonNum,capacity);
 
     struct vine v;
     initVine(&v,baboonNum,capacity);
 
     struct baboon* leftBabs = malloc(sizeof(struct baboon) * baboonNum);
     struct baboon* rightBabs = malloc(sizeof(struct baboon) * baboonNum);
+
     int leftNum = baboonNum;
     int rightNum = baboonNum;
 
+    // initialize to known state, give sequential ids
     for(int i = 0; i < baboonNum; i++) {
         initBaboon(&leftBabs[i],&v,LEFT, i*2);
         initBaboon(&rightBabs[i],&v,RIGHT, i*2+1);
     }
+
+    // baboons make direction announcements
     for(int i = 0; i < baboonNum; i++) {
         announce(&v,&leftBabs[i]);
     }
@@ -39,11 +47,25 @@ int main(int argc, char* argv[]) {
         announce(&v,&rightBabs[i]);
     }
 
-    while(v.wantDirsLen < baboonNum*2){};
+    // begin sending baboons
     int babsSent = 0;
     printf("\n\n\nSTARTING =======================\n\n\n");
+    // while there are still baboons
     while(leftNum>0 || rightNum>0) {
+        if(v.changing) {
+            printf("Waiting to change direction to the %s...\n", v.dir == RIGHT ? "left":"right");
+            // wait for all baboons to clear the vine
+            while(v.baboons > 0) {}
+            printf("Changing to the %s!\n",v.dir == RIGHT ? "left":"right");
+            v.dir = !v.dir;
+            v.changing = false;
+        }
+
+        // until we need to change direction
         while(!v.changing) {
+
+            // for each announcement, if it matches, send baboon (waiting for capacity semaphore)
+            // if it doesnt match current vine dir, wait until changed
             if(v.dir == LEFT) {
                 if(leftNum > 0 && v.wantDirs[babsSent] == LEFT) {
                     mount(&v,&leftBabs[leftNum-1]);
@@ -62,20 +84,13 @@ int main(int argc, char* argv[]) {
                     v.changing = true;
                 }
             }
-        }
+        } // while not changing
+    } // while there are baboons
 
-        if(babsSent >= baboonNum*2) {
-            while(v.baboons > 0) {}
-            break;
-        }
-
-        if(v.changing) {
-            printf("Waiting to change direction to the %s...\n", v.dir == RIGHT ? "left":"right");
-            while(v.baboons > 0) {}
-            printf("Changing to the %s!\n",v.dir == RIGHT ? "left":"right");
-            v.dir = !v.dir;
-            v.changing = false;
-        }
+    // make sure all baboons made it
+    for (int i = 0; i < baboonNum; i++) {
+        pthread_join(leftBabs[i].threadid,NULL);
+        pthread_join(rightBabs[i].threadid,NULL);
     }
 
     printf("Finished\n");
