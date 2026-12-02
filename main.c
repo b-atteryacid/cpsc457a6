@@ -34,8 +34,11 @@ int main(int argc, char* argv[]) {
     }
     for(int i = 0; i < baboonNum; i++) {
         announce(&v,&leftBabs[i]);
+    }
+    for(int i = 0; i < baboonNum; i++) {
         announce(&v,&rightBabs[i]);
     }
+
     while(v.wantDirsLen < baboonNum*2){};
     int babsSent = 0;
     printf("\n\n\nSTARTING =======================\n\n\n");
@@ -63,11 +66,13 @@ int main(int argc, char* argv[]) {
             }
         }
 
-        printf("waiting to change direction...\n");
-        while(v.baboons > 0) {}
-                printf("changing!!!!\n");
-        v.dir = !v.dir;
-        v.changing = false;
+        if(v.changing) {
+            printf("waiting to change direction...\n");
+            while(v.baboons > 0) {}
+            printf("changing!!!!\n");
+            v.dir = !v.dir;
+            v.changing = false;
+        }
     }
 
     return 0;
