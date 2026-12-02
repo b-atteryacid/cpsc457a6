@@ -8,7 +8,7 @@ void initSem(struct Semaphore* s, int count) {
 
 void acquire(struct Semaphore* s) {
     pthread_mutex_lock(&s->mut);
-    if(s->count == 0) {
+    while(s->count == 0) {
         pthread_cond_wait(&s->cond,&s->mut);
     }
     s->count--;

@@ -45,7 +45,7 @@ int main(int argc, char* argv[]) {
     while(leftNum>0 || rightNum>0) {
         while(!v.changing) {
             if(v.dir == LEFT) {
-                if(v.wantDirs[babsSent] == LEFT) {
+                if(leftNum > 0 && v.wantDirs[babsSent] == LEFT) {
                     mount(&v,&leftBabs[leftNum-1]);
                     leftNum--;
                     babsSent++;
@@ -54,7 +54,7 @@ int main(int argc, char* argv[]) {
                 }
             }
             if(v.dir == RIGHT) {
-                if(v.wantDirs[babsSent] == RIGHT) {
+                if(rightNum > 0 && v.wantDirs[babsSent] == RIGHT) {
                     mount(&v,&rightBabs[rightNum-1]);
                     rightNum--;
                     babsSent++;
@@ -68,6 +68,7 @@ int main(int argc, char* argv[]) {
             while(v.baboons > 0) {}
             break;
         }
+
         if(v.changing) {
             printf("Waiting to change direction to the %s...\n", v.dir == RIGHT ? "left":"right");
             while(v.baboons > 0) {}
