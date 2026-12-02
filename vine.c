@@ -14,5 +14,10 @@ bool initVine(struct vine* v, int baboonsPerSide, int cap) {
     v->secure = true;
     initSem(&v->s,cap);
     initSem(&v->wantDirsQS,1);
+    initSem(&v->baboonCountS,1);
     return true;
+}
+
+int numOnVine(struct vine* v) {
+    return v->capacity - v->s.count;
 }

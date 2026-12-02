@@ -29,15 +29,22 @@ bool announce(struct vine* v, struct baboon* b) {
 
 bool mount(struct vine* v, struct baboon* b) {
     acquire(&v->s);
+    acquire(&v->baboonCountS);
     v->baboons++;
     printf("Baboon %d mounted going %s! (%d on the vine)\n",b->id, b->dir == LEFT ? "left" : "right",v->baboons);
+    release(&v->baboonCountS);
+
+    printf("debug cap %d count %d\n",v->capacity, v->s.count);
     pthread_create(&b->threadid,NULL,babthread,b);
     return true;
 
 }
 bool dismount(struct vine* v, struct baboon* b) {
-    release(&v->s);
+    acquire(&v->baboonCountS);
     v->baboons--;
+
     printf("Baboon %d dismounted on the %s! (%d on the vine)\n",b->id, b->dir == LEFT ? "left" : "right",v->baboons);
+    release(&v->baboonCountS);
+    release(&v->s);
     return true;
 }
