@@ -76,7 +76,7 @@ int main(int argc, char* argv[]) {
             // if it doesnt match current vine dir, wait until changed
             if(v.dir == LEFT) {
                 if(leftNum > 0 && v.wantDirs[babsSent] == LEFT) {
-                    mount(&v,&leftBabs[leftNum-1]);
+                    mount(&v,&leftBabs[baboonNum-leftNum]);
                     leftNum--;
                     babsSent++;
                 } else {
@@ -85,7 +85,7 @@ int main(int argc, char* argv[]) {
             }
             if(v.dir == RIGHT) {
                 if(rightNum > 0 && v.wantDirs[babsSent] == RIGHT) {
-                    mount(&v,&rightBabs[rightNum-1]);
+                    mount(&v,&rightBabs[baboonNum-rightNum]);
                     rightNum--;
                     babsSent++;
                 } else {
