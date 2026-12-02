@@ -32,6 +32,7 @@ int main(int argc, char* argv[]) {
         initBaboon(&leftBabs[i],&v,LEFT);
         initBaboon(&rightBabs[i],&v,RIGHT);
     }
+    while(v.wantDirsLen < baboonNum*2){};
     printf("\n\n\nSTARTING =======================\n\n\n");
     while(leftNum>0 || rightNum>0) {
         while(!v.changing) {
