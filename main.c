@@ -9,7 +9,7 @@ int main(int argc, char* argv[]) {
         return -1;
     }
 
-    // per side!
+    // number per side!
     int baboonNum;
     // max vine capacity
     int capacity;
@@ -50,6 +50,7 @@ int main(int argc, char* argv[]) {
     // begin sending baboons
     int babsSent = 0;
     printf("\n\n\nSTARTING =======================\n\n\n");
+
     // while there are still baboons
     while(leftNum>0 || rightNum>0) {
         if(v.changing) {

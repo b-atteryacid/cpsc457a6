@@ -3,7 +3,7 @@
 struct vine {
 
     int capacity;
-    int baboons;
+    volatile int baboons;
     bool dir;
     bool changing;
 
