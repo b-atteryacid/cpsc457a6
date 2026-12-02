@@ -6,10 +6,12 @@
 void* babthread(void* arg) {
     struct baboon* bab = (struct baboon*)arg;
 
+    printf("running baboon thread!\n");
     while(!bab->mount){} //TODO change busy wait
-    // mount(&bab->v,bab);
+    printf("mounting baboon!\n");
+    mount(bab->v,bab);
     sleep(1);
-    // dismount(&bab->v,bab);
+    dismount(bab->v,bab);
 }
 
 bool announce(struct vine* v, struct baboon* b) {

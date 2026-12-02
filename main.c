@@ -29,6 +29,11 @@ int main(int argc, char* argv[]) {
     int rightNum = baboonNum;
 
     for(int i = 0; i < baboonNum; i++) {
+        initBaboon(&leftBabs[i],&v,LEFT);
+        initBaboon(&rightBabs[i],&v,RIGHT);
+    }
+
+    while(leftNum>0 || rightNum>0) {
 
     }
 

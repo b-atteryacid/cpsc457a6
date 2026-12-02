@@ -1,3 +1,15 @@
 #include "baboon.h"
 //#include "vine.h"
 //#include <unistd.h>
+#include <stdio.h>
+
+void initBaboon(struct baboon* bab, struct vine* v, bool dir) {
+
+    bab->dir = dir;
+    bab->id = 123;
+    bab->mount = false;
+    bab->v = v;
+    printf("intiing baboon!!!\n");
+    pthread_create(&bab->threadid,NULL,babthread,bab);
+
+}
