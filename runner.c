@@ -33,8 +33,6 @@ bool mount(struct vine* v, struct baboon* b) {
     v->baboons++;
     printf("Baboon %d mounted going %s! (%d on the vine)\n",b->id, b->dir == LEFT ? "left" : "right",v->baboons);
     release(&v->baboonCountS);
-
-    printf("debug cap %d count %d\n",v->capacity, v->s.count);
     pthread_create(&b->threadid,NULL,babthread,b);
     return true;
 
