@@ -6,7 +6,6 @@
 void* babthread(void* arg) {
     struct baboon* bab = (struct baboon*)arg;
 
-    printf("mounted baboon!\n");
     sleep(1);
     dismount(bab->v,bab);
 
@@ -24,14 +23,14 @@ bool announce(struct vine* v, struct baboon* b) {
     v->wantDirsLen++;
 
     release(&v->wantDirsQS);
-    printf("baboon announced %s\n",b->dir == LEFT ? "left" : "right");
+    printf("Baboon %d announced %s\n",b->id, b->dir == LEFT ? "left" : "right");
     return true;
 }
 
 bool mount(struct vine* v, struct baboon* b) {
     acquire(&v->s);
     v->baboons++;
-    printf("bab %d which is going %s mounted! there are now %d on the vine\n",b->id, b->dir == LEFT ? "left" : "right",v->baboons);
+    printf("Baboon %d mounted going %s! (%d on the vine)\n",b->id, b->dir == LEFT ? "left" : "right",v->baboons);
     pthread_create(&b->threadid,NULL,babthread,b);
     return true;
 
@@ -39,6 +38,6 @@ bool mount(struct vine* v, struct baboon* b) {
 bool dismount(struct vine* v, struct baboon* b) {
     release(&v->s);
     v->baboons--;
-    printf("bab %d which is going %s dismounted! there are now %d on the vine\n",b->id, b->dir == LEFT ? "left" : "right",v->baboons);
+    printf("Baboon %d dismounted on the %s! (%d on the vine)\n",b->id, b->dir == LEFT ? "left" : "right",v->baboons);
     return true;
 }

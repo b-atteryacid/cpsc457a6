@@ -10,4 +10,4 @@ struct baboon {
 
 void* babthread(void* arg);
 
-void initBaboon(struct baboon* bab, struct vine* v, bool dir);
+void initBaboon(struct baboon* bab, struct vine* v, bool dir, int id);

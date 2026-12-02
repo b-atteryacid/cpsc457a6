@@ -29,8 +29,8 @@ int main(int argc, char* argv[]) {
     int rightNum = baboonNum;
 
     for(int i = 0; i < baboonNum; i++) {
-        initBaboon(&leftBabs[i],&v,LEFT);
-        initBaboon(&rightBabs[i],&v,RIGHT);
+        initBaboon(&leftBabs[i],&v,LEFT, i*2);
+        initBaboon(&rightBabs[i],&v,RIGHT, i*2+1);
     }
     for(int i = 0; i < baboonNum; i++) {
         announce(&v,&leftBabs[i]);
@@ -46,7 +46,6 @@ int main(int argc, char* argv[]) {
         while(!v.changing) {
             if(v.dir == LEFT) {
                 if(v.wantDirs[babsSent] == LEFT) {
-                    printf("mounting left\n");
                     mount(&v,&leftBabs[leftNum-1]);
                     leftNum--;
                     babsSent++;
@@ -56,7 +55,6 @@ int main(int argc, char* argv[]) {
             }
             if(v.dir == RIGHT) {
                 if(v.wantDirs[babsSent] == RIGHT) {
-                    printf("mounting right\n");
                     mount(&v,&rightBabs[rightNum-1]);
                     rightNum--;
                     babsSent++;
@@ -66,14 +64,19 @@ int main(int argc, char* argv[]) {
             }
         }
 
-        if(v.changing) {
-            printf("waiting to change direction...\n");
+        if(babsSent >= baboonNum*2) {
             while(v.baboons > 0) {}
-            printf("changing!!!!\n");
+            break;
+        }
+        if(v.changing) {
+            printf("Waiting to change direction to the %s...\n", v.dir == RIGHT ? "left":"right");
+            while(v.baboons > 0) {}
+            printf("Changing to the %s!\n",v.dir == RIGHT ? "left":"right");
             v.dir = !v.dir;
             v.changing = false;
         }
     }
 
+    printf("Finished\n");
     return 0;
 }
