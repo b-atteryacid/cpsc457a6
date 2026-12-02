@@ -30,8 +30,8 @@ int main(int argc, char* argv[]) {
     struct baboon* leftBabs = malloc(sizeof(struct baboon) * baboonNum);
     struct baboon* rightBabs = malloc(sizeof(struct baboon) * baboonNum);
 
-    int leftNum = baboonNum;
-    int rightNum = baboonNum;
+    int leftNum = 0;
+    int rightNum = 0;
 
     // initialize to known state, give sequential ids
     for(int i = 0; i < baboonNum; i++) {
@@ -40,12 +40,19 @@ int main(int argc, char* argv[]) {
     }
 
     // baboons make direction announcements
-    for(int i = 0; i < baboonNum; i++) {
-        announce(&v,&leftBabs[i]);
+    // organized in groups like this to prevent starvation from one side hogging the vine
+    while(leftNum < baboonNum || rightNum < baboonNum) {
+        for(int i = 0; i < capacity*2 && leftNum < baboonNum; i++) {
+            announce(&v,&leftBabs[i]);
+            leftNum++;
+        }
+
+        for(int i = 0; i < capacity*2 && rightNum < baboonNum; i++) {
+            announce(&v,&rightBabs[i]);
+            rightNum++;
+        }
     }
-    for(int i = 0; i < baboonNum; i++) {
-        announce(&v,&rightBabs[i]);
-    }
+
 
     // begin sending baboons
     int babsSent = 0;
