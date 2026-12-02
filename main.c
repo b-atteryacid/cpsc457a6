@@ -21,7 +21,7 @@ int main(int argc, char* argv[]) {
     printf("%d baboons %d caps\n",baboonNum,capacity);
 
     struct vine v;
-    initVine(&v,baboonNum,5);
+    initVine(&v,baboonNum,capacity);
 
     struct baboon* leftBabs = malloc(sizeof(struct baboon) * baboonNum);
     struct baboon* rightBabs = malloc(sizeof(struct baboon) * baboonNum);
@@ -34,6 +34,11 @@ int main(int argc, char* argv[]) {
     }
 
     while(leftNum>0 || rightNum>0) {
+        while(!v.changing) {
+            if(v.dir == LEFT) {
+
+            }
+        }
 
     }
 

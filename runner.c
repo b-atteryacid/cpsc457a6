@@ -7,6 +7,7 @@ void* babthread(void* arg) {
     struct baboon* bab = (struct baboon*)arg;
 
     printf("running baboon thread!\n");
+    announce(bab->v,bab);
     while(!bab->mount){} //TODO change busy wait
     printf("mounting baboon!\n");
     mount(bab->v,bab);
@@ -19,8 +20,14 @@ bool announce(struct vine* v, struct baboon* b) {
         return false;
     }
 
+    acquire(&v->wantDirsQS);
+
     v->wantDirs[v->wantDirsLen] = b->dir;
     v->wantDirsLen++;
+
+    release(&v->wantDirsQS);
+    printf("baboon announced %s\n",b->dir == LEFT ? "left" : "right");
+    return true;
 }
 
 bool mount(struct vine* v, struct baboon* b) {

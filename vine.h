@@ -14,6 +14,8 @@ struct vine {
     int maxWantDirs;
 
     struct Semaphore s;
+
+    struct Semaphore wantDirsQS;
 };
 
 #define RIGHT true
