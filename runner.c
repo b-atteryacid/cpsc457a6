@@ -27,6 +27,23 @@ bool announce(struct vine* v, struct baboon* b) {
     return true;
 }
 
+bool popAnnouncement(struct vine* v) {
+    if(v->wantDirsLen <= 0) {
+        return false;
+    }
+
+    acquire(&v->wantDirsQS);
+
+    for(int i = 0; i < v->wantDirsLen-1; i++) {
+        v->wantDirs[i] = v->wantDirs[i+1];
+    }
+    v->wantDirsLen--;
+
+    release(&v->wantDirsQS);
+    return true;
+}
+
+
 bool mount(struct vine* v, struct baboon* b) {
     acquire(&v->s);
     acquire(&v->baboonCountS);

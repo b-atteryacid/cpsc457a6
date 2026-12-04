@@ -55,7 +55,6 @@ int main(int argc, char* argv[]) {
 
 
     // begin sending baboons
-    int babsSent = 0;
     printf("\n\n\nSTARTING =======================\n\n\n");
 
     // while there are still baboons
@@ -75,19 +74,19 @@ int main(int argc, char* argv[]) {
             // for each announcement, if it matches, send baboon (waiting for capacity semaphore)
             // if it doesnt match current vine dir, wait until changed
             if(v.dir == LEFT) {
-                if(leftNum > 0 && v.wantDirs[babsSent] == LEFT) {
+                if(leftNum > 0 && v.wantDirs[0] == LEFT) {
                     mount(&v,&leftBabs[baboonNum-leftNum]);
                     leftNum--;
-                    babsSent++;
+                    popAnnouncement(&v);
                 } else {
                     v.changing = true;
                 }
             }
             if(v.dir == RIGHT) {
-                if(rightNum > 0 && v.wantDirs[babsSent] == RIGHT) {
+                if(rightNum > 0 && v.wantDirs[0] == RIGHT) {
                     mount(&v,&rightBabs[baboonNum-rightNum]);
                     rightNum--;
-                    babsSent++;
+                    popAnnouncement(&v);
                 } else {
                     v.changing = true;
                 }
